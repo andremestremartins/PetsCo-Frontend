@@ -33,14 +33,14 @@ body {
 }
 
 .cabecalho h1 {
-    font-size: 25px;
+    font-size: 50px;
     font-weight: 800;
     color: #596b47;
     margin-top: 5px;
 }
 
 .subtitulo {
-    font-size: 10px;
+    font-size: 20px;
     color: #66734f;
     margin-top: 7px;
 }
@@ -61,7 +61,7 @@ body {
     border-radius: 12px 12px 0 0;
     padding: 17px 22px 8px;
     text-align: center;
-    font-size: 8px;
+    font-size: 16px;
     line-height: 1.5;
 }
 
@@ -91,7 +91,7 @@ body {
     background-color: #f3e9d9;
     color: #63794f;
     font-family: 'Nunito', sans-serif;
-    font-size: 9px;
+    font-size: 18px;
 }
 
 .formulario select {
@@ -116,7 +116,7 @@ body {
     background-color: #f3e9d9;
     color: #63794f;
     font-family: 'Nunito', sans-serif;
-    font-size: 9px;
+    font-size: 18px;
 }
 
 .upload-area {
@@ -131,12 +131,12 @@ body {
     text-align: center;
     cursor: pointer;
     color: #687653 !important;
-    font-size: 9px !important;
+    font-size: 18px !important;
 }
 
 #texto-upload {
     color: #687653;
-    font-size: 9px;
+    font-size: 18px;
 }
 
 .botao-enviar {
@@ -149,7 +149,7 @@ body {
     background-color: #f3e9d9;
     color: #63794f;
     font-family: 'Nunito', sans-serif;
-    font-size: 9px;
+    font-size: 18px;
     font-weight: 800;
     cursor: pointer;
 }
@@ -177,6 +177,10 @@ body {
 
     .cabecalho h1 {
         font-size: 22px;
+    }
+
+    .introducao {
+        font-size: 10px;
     }
 
     .formulario {
