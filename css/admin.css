@@ -1,0 +1,38 @@
+
+
+
+#barra-lateral {
+     background-color: #637A4F;
+     font-family: "Inter", sans-serif;
+     font-weight: 400;
+     width: 250px;
+     height: 100vh;
+     position: fixed;
+     top: 0;
+     left: 0;
+     padding-top: 20px;
+     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+ }
+
+#logo img {
+    width: 200px;
+ }
+
+.opcao:hover {
+    background-color: #95AA73;
+}
+
+.opcao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap:12px
+}
+
+.opcao img {
+    width: 32px;
+    height: 27px;
+}
