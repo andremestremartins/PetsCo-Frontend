@@ -1,25 +1,29 @@
 
-
-
 #barra-lateral {
-     background-color: #637A4F;
-     font-family: "Inter", sans-serif;
-     font-weight: 400;
-     width: 250px;
-     height: 100vh;
-     position: fixed;
-     top: 0;
-     left: 0;
-     padding-top: 20px;
-     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
-     display: flex;
-     flex-direction: column;
-     align-items: center;
+    background-color: #637A4F;
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
  }
 
 #logo img {
     width: 200px;
  }
+
+#opcoes {
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    gap: 20px;
+}
 
 .opcao:hover {
     background-color: #95AA73;
@@ -27,12 +31,30 @@
 
 .opcao {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap:12px
+    gap:24px;
+    width: 100%;
+    border-radius: 8px;
+}
+
+.opcao a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 25px;
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
 }
 
 .opcao img {
-    width: 32px;
-    height: 27px;
+    width: 38px;
+    height: 38px;
+}
+
+#pata {
+    width: 200px;
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    rotate: 36.48deg;
 }
