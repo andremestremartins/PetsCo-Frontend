@@ -58,13 +58,6 @@ body {
     box-shadow: 0 2px 5px #0000000a;
 }
 
-.estastisticas-card span {
-    background: #dce5ce;
-    color: #71845c;
-    padding: 12px;
-    border-radius: 50%;
-}
-
 .estastisticas-card h2 {
     font-size: 22px;
 }
@@ -104,10 +97,6 @@ body {
 
 .item:last-child {
     border-bottom: none;
-}
-
-.item span {
-    font-size: 25px;
 }
 
 .item strong {
