@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pets&Co - Denunciar ou Reportar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/denuncias.css">
+</head>
+<body>
+
+<div class="pagina">
+    <header class="header">
+        <div id="esquerdo">
+            <img src="../assets/imgs/Logo_acolhedor_PetsCo_com_cao_e_gato.png">
+
+        </div>
+
+        <div id="centro">
+            <a href="#">
+                <h1>O hotel</h1>
+            </a>
+
+            <a href="#">
+                <h1>Sobre nós</h1>
+            </a>
+            <a href="#">
+                <h1>Serviços</h1>
+            </a>
+            <a href="#">
+                <h1>Contactos</h1>
+            </a>
+        </div>
+
+        <div id="direito">
+            <div class="prefil">
+                <img src="../assets/imgs/user.png" style="height: 30px;">
+
+            </div>
+            <div class="reserva">
+                <a href="#">
+                    <h1>Reservar Estadia</h1>
+                </a>
+            </div>
+        </div>
+    </header>
+
+
+    <main class="conteudo">
+        <h1 class="titulo">Denunciar ou reportar um problema</h1>
+
+        <section class="formulario">
+            <p class="introducao">
+                Se encontrou algum problema, tem uma reclamação
+                ou pretende reportar algo, preencha o formulário
+                abaixo. Vamos analisar a sua mensagem o mais
+                rápido possível!
+            </p>
+            <img class="pata" src="../assets/imgs/paw-solid-creme-full.svg" alt="">
+
+            <form action="processar_upload.php" method="POST" enctype="multipart/form-data">
+
+                <div class="nome">
+                    <label for="nome">Nome *</label>
+                    <input type="text" id="nome" name="nome" placeholder="O seu nome" required>
+                </div>
+
+                <div class="email">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" placeholder="O seu email" required>
+                </div>
+
+                <div class="tiporelato">
+                    <label for="relato">Tipo de Relato *</label>
+                    <select id="relato" name="relato" required>
+                        <option value="" selected disabled>Selecione uma opção</option>
+                        <option value="reclamacao">Reclamação</option>
+                        <option value="problema">Problema</option>
+                        <option value="sugestao">Sugestão</option>
+                        <option value="denuncia">Denúncia</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="descricao flexivel">
+                    <label for="descricao">Descrição do Problema *</label>
+                    <textarea id="descricao" name="descricao"
+                        placeholder="Descreva o que aconteceu com o maior detalhe possível..."
+                        required></textarea>
+                </div>
+
+                <div class="upload flexivel">
+                    <label for="arquivo">Anexar Ficheiro (opcional)</label>
+                    <label class="upload-area" for="arquivo">
+                        <img src="../assets/imgs/cloud-arrow-up-solid-green-full.svg" alt="">
+                        <h4 id="texto-upload">Anexe um ficheiro ou clique para selecionar</h4>
+                    </label>
+                    <input type="file" id="arquivo" name="arquivo" hidden>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <h2>Pets & Co - Amor em cada Pata</h2>
+    </footer>
+
+</div>
+
+</body>
+</html>

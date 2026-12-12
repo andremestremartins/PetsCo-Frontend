@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento</title>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+            background: #9BAF7D;
+            margin: 0;
+            padding: 25px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #F5EBDD;
+            font-size: 30px;
+            margin: 0 0 20px;
+        }
+
+        .etapas {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .etapa {
+            background: #81946A;
+            color: #F5EBDD;
+            padding: 8px 17px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .etapa.active {
+            background: #637A4F;
+            font-weight: 600;
+        }
+
+        .formulario {
+            background: #F5EBDD;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .colunas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .coluna {
+            min-width: 0;
+        }
+
+        .coluna h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0 0 12px;
+            color: #444;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        input:not([type="file"]),
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 13px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            background: #637A4F;
+            color: white;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #e3e9dc;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #9BAF7D;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        select option {
+            background: #F5EBDD;
+            color: #333;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            margin-bottom: 13px;
+            font-size: 11px;
+            color: #637A4F;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: #637A4F;
+            color: white;
+            border: 0;
+            padding: 8px;
+            border-radius: 5px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .animal-header {
+            background: #DCE4CE;
+            color: #637A4F;
+            padding: 7px 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .animal-card {
+            margin-bottom: 25px;
+        }
+
+        .imagem-preview {
+            width: 100%;
+            height: 150px;
+            border-radius: 7px;
+            background: #E8E2D6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 10px;
+            color: #637A4F;
+            font-size: 12px;
+        }
+
+        .imagem-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .botoes {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            border: none;
+            padding: 11px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .btn-proximo,
+        .btn-enviar {
+            background: #637A4F;
+            color: white;
+        }
+
+        .btn-voltar {
+            background: #E4DFD4;
+            color: #444;
+        }
+
+        button:hover {
+            opacity: .85;
+        }
+
+        .resumo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .resumo-bloco {
+            background: #EDE5D8;
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .resumo-bloco h3 {
+            color: #637A4F;
+            font-size: 14px;
+            margin: 0 0 12px;
+        }
+
+        .resumo-bloco p {
+            font-size: 12px;
+            margin: 7px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .resumo-animal {
+            background: #EDE5D8;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .resumo-animal img {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 7px;
+        }
+
+        .resumo-animal p {
+            font-size: 12px;
+            margin: 5px 0;
+        }
+
+        .resumo-total {
+            background: #637A4F;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .separador {
+            border: 0;
+            border-top: 1px solid #D9D0C2;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 800px) {
+            .colunas {
+                grid-template-columns: 1fr;
+            }
+
+            .resumo {
+                grid-template-columns: 1fr;
+            }
+
+            .formulario {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Agendamento</h1>
+
+    <div class="etapas">
+        <div class="etapa active" id="etapa1">1. Reserva</div>
+        <div class="etapa" id="etapa2">2. Animais</div>
+        <div class="etapa" id="etapa3">3. Cuidados</div>
+        <div class="etapa" id="etapa4">4. Resumo</div>
+    </div>
+
+    <div class="formulario">
+
+        <form id="formAgendamento" action="/enviar" method="POST" enctype="multipart/form-data">
+
+            <input type="hidden" name="animais" id="animaisInput">
+
+            <!-- ETAPA 1: RESERVA -->
+
+            <div class="step active" id="step1">
+
+                <div class="coluna" style="max-width: 450px; margin: auto;">
+
+                    <h3>Dados da reserva</h3>
+
+                    <label>Data de Entrada</label>
+                    <input type="date" name="data_entrada" required>
+
+                    <label>Data de Saída</label>
+                    <input type="date" name="data_saida" required>
+
+                    <label>Quantidade de animais</label>
+                    <select name="qtd_animais" id="qtdAnimais" required>
+                        <option value="1">1 animal</option>
+                        <option value="2">2 animais</option>
+                        <option value="3">3 animais</option>
+                        <option value="4">4 animais</option>
+                        <option value="5">5 animais</option>
+                        <option value="6">6 animais</option>
+                        <option value="7">7 animais</option>
+                        <option value="8">8 animais</option>
+                        <option value="9">9 animais</option>
+                        <option value="10">10 animais</option>
+                    </select>
+
+                </div>
+
+                <div class="botoes">
+                    <div></div>
+                    <button type="button" class="btn-proximo" onclick="irParaAnimais()">
+                        Próximo →
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- ETAPA 2: ANIMAIS -->
+
+            <div class="step" id="step2">
+
+                <div id="animaisContainer"></div>
+
+                <div class="botoes">
+                    <button type="button" class="btn-voltar" onclick="mudarEtapa(1)">
+                        ← Voltar
+                    </button>
+
+                    <button type="button" class="btn-proximo" onclick="irParaCuidados()">
+                        Próximo →
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- ETAPA 3: CUIDADOS -->
+
+            <div class="step" id="step3">
+
+                <div id="cuidadosContainer"></div>
+
+                <div class="botoes">
+                    <button type="button" class="btn-voltar" onclick="mudarEtapa(2)">
+                        ← Voltar
+                    </button>
+
+                    <button type="button" class="btn-proximo" onclick="irParaResumo()">
+                        Ver resumo →
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- ETAPA 4: RESUMO -->
+
+            <div class="step" id="step4">
+
+                <h3 style="color: #637A4F;">Resumo do agendamento</h3>
+
+                <div id="resumoContainer"></div>
+
+                <hr class="separador">
+
+                <div class="resumo-total">
+                    <strong>Total de animais</strong>
+                    <strong id="totalAnimais">0</strong>
+                </div>
+
+                <div class="botoes">
+                    <button type="button" class="btn-voltar" onclick="mudarEtapa(3)">
+                        ← Voltar
+                    </button>
+
+                    <button type="submit" class="btn-enviar">
+                        Confirmar agendamento
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+    let animais = [];
+
+    const form = document.getElementById("formAgendamento");
+    const animaisContainer = document.getElementById("animaisContainer");
+    const cuidadosContainer = document.getElementById("cuidadosContainer");
+
+    function mudarEtapa(numero) {
+
+        document.querySelectorAll(".step").forEach(function(etapa) {
+            etapa.classList.remove("active");
+        });
+
+        document.querySelectorAll(".etapa").forEach(function(etapa) {
+            etapa.classList.remove("active");
+        });
+
+        document.getElementById("step" + numero).classList.add("active");
+        document.getElementById("etapa" + numero).classList.add("active");
+
+    }
+
+    function irParaAnimais() {
+
+        const campos = document.querySelectorAll("#step1 input, #step1 select");
+
+        for (let campo of campos) {
+            if (!campo.reportValidity()) return;
+        }
+
+        const quantidade = Number(document.getElementById("qtdAnimais").value);
+
+        animais = [];
+
+        for (let i = 0; i < quantidade; i++) {
+
+            animais.push({
+                nome: "",
+                tipo: "",
+                raca: "",
+                idade: "",
+                sexo: "",
+                porte: "",
+                imagem: "",
+                doenca: "",
+                medicamento: "",
+                cuidado_especial: "",
+                restricao: "",
+                info_extra: ""
+            });
+
+        }
+
+        criarAnimais();
+        criarCuidados();
+
+        mudarEtapa(2);
+
+    }
+
+    function criarAnimais() {
+
+        animaisContainer.innerHTML = "";
+
+        animais.forEach(function(animal, i) {
+
+            animaisContainer.innerHTML += `
+
+                <div class="animal-card">
+
+                    <div class="animal-header">
+                        Animal ${i + 1}
+                    </div>
+
+                    <div class="colunas">
+
+                        <div class="coluna">
+
+                            <h3>Dados do animal</h3>
+
+                            <label>Nome do animal</label>
+                            <input type="text"
+                                name="nome_animal_${i}"
+                                data-animal="${i}"
+                                data-campo="nome"
+                                placeholder="Nome do animal..."
+                                required>
+
+                            <label>Tipo de animal</label>
+                            <select data-animal="${i}" data-campo="tipo" required>
+                                <option value="">Escolhe o animal...</option>
+                                <option value="cao">Cão</option>
+                                <option value="gato">Gato</option>
+                            </select>
+
+                            <label>Raça</label>
+                            <input type="text"
+                                data-animal="${i}"
+                                data-campo="raca"
+                                placeholder="Raça...">
+
+                        </div>
+
+                        <div class="coluna">
+
+                            <h3>Detalhes do animal</h3>
+
+                            <label>Idade</label>
+                            <input type="number"
+                                min="0"
+                                data-animal="${i}"
+                                data-campo="idade"
+                                placeholder="Idade...">
+
+                            <label>Sexo</label>
+                            <select data-animal="${i}" data-campo="sexo">
+                                <option value="">Escolhe...</option>
+                                <option value="macho">Macho</option>
+                                <option value="femea">Fêmea</option>
+                            </select>
+
+                            <label>Porte</label>
+                            <select data-animal="${i}" data-campo="porte">
+                                <option value="">Escolhe o porte...</option>
+                                <option value="pequeno">Pequeno</option>
+                                <option value="medio">Médio</option>
+                                <option value="grande">Grande</option>
+                            </select>
+
+                        </div>
+
+                        <div class="coluna">
+
+                            <h3>Vamos conhecer o teu patudo!</h3>
+
+                            <p style="font-size: 13px; line-height: 1.7; margin-top: 0;">
+                                Conta-nos um bocadinho sobre o teu amigo.
+                                Queremos preparar uma estadia confortável
+                                e cheia de diversão!
+                            </p>
+
+                            <div class="imagem-preview" id="preview${i}">
+                                Fotografia do teu patudo
+                            </div>
+
+                            <label>Escolhe uma fotografia</label>
+
+                            <input
+                                type="file"
+                                name="animais_imagens[]"
+                                accept="image/png,image/jpeg,image/webp"
+                                data-imagem="${i}"
+                                onchange="mostrarImagem(this, ${i})"
+                            >
+
+                            <p style="font-size: 11px; color: #637A4F; margin: 0;">
+                                Formatos aceites: JPG, PNG e WEBP.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+    function criarCuidados() {
+
+        cuidadosContainer.innerHTML = "";
+
+        animais.forEach(function(animal, i) {
+
+            cuidadosContainer.innerHTML += `
+
+                <div class="animal-card">
+
+                    <div class="animal-header">
+                        Cuidados do animal ${i + 1}
+                    </div>
+
+                    <div class="colunas">
+
+                        <div class="coluna">
+
+                            <h3>Saúde</h3>
+
+                            <label>Possui alguma doença ou alergia?</label>
+                            <input type="text"
+                                data-animal="${i}"
+                                data-campo="doenca"
+                                placeholder="Descreve...">
+
+                            <label>Toma algum medicamento?</label>
+                            <input type="text"
+                                data-animal="${i}"
+                                data-campo="medicamento"
+                                placeholder="Qual é o medicamento?">
+
+                        </div>
+
+                        <div class="coluna">
+
+                            <h3>Cuidados especiais</h3>
+
+                            <label>Precisa de algum cuidado especial?</label>
+                            <input type="text"
+                                data-animal="${i}"
+                                data-campo="cuidado_especial"
+                                placeholder="Ex: medo de trovões...">
+
+                            <label>Possui alguma restrição alimentar?</label>
+                            <input type="text"
+                                data-animal="${i}"
+                                data-campo="restricao"
+                                placeholder="Ex: sem frango...">
+
+                        </div>
+
+                        <div class="coluna">
+
+                            <h3>Informações adicionais</h3>
+
+                            <label>Queres acrescentar alguma informação?</label>
+                            <textarea
+                                data-animal="${i}"
+                                data-campo="info_extra"
+                                placeholder="Conta-nos mais sobre o teu animal..."></textarea>
+
+                            <p style="font-size: 11px; color: #637A4F;">
+                                Todos estes campos são opcionais.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+    function mostrarImagem(input, numero) {
+
+        const ficheiro = input.files[0];
+
+        if (!ficheiro) return;
+
+        if (!ficheiro.type.startsWith("image/")) {
+            input.value = "";
+            return;
+        }
+
+        const leitor = new FileReader();
+
+        leitor.onload = function(evento) {
+
+            document.getElementById("preview" + numero).innerHTML =
+                `<img src="${evento.target.result}" alt="Fotografia do animal">`;
+
+        };
+
+        leitor.readAsDataURL(ficheiro);
+
+    }
+
+    function guardarAnimais() {
+
+        const campos = document.querySelectorAll("[data-animal][data-campo]");
+
+        campos.forEach(function(campo) {
+
+            const numero = Number(campo.dataset.animal);
+            const nomeCampo = campo.dataset.campo;
+
+            animais[numero][nomeCampo] = campo.value;
+
+        });
+
+        document.getElementById("animaisInput").value = JSON.stringify(animais);
+
+    }
+
+    function irParaCuidados() {
+
+        const campos = animaisContainer.querySelectorAll("[required]");
+
+        for (let campo of campos) {
+            if (!campo.reportValidity()) return;
+        }
+
+        guardarAnimais();
+        mudarEtapa(3);
+
+    }
+
+    function escapar(texto) {
+
+        return String(texto ?? "").replace(/[&<>"']/g, function(letra) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[letra];
+        });
+
+    }
+
+    function irParaResumo() {
+
+        guardarAnimais();
+
+        const campos = form.querySelectorAll("#step1 input, #step1 select");
+
+        for (let campo of campos) {
+            if (!campo.reportValidity()) {
+                mudarEtapa(1);
+                return;
+            }
+        }
+
+        const dataEntrada = form.elements["data_entrada"].value;
+        const dataSaida = form.elements["data_saida"].value;
+        const quantidade = animais.length;
+
+        if (dataSaida <= dataEntrada) {
+            mudarEtapa(1);
+            form.elements["data_saida"].setCustomValidity(
+                "A data de saída deve ser posterior à data de entrada."
+            );
+            form.elements["data_saida"].reportValidity();
+            form.elements["data_saida"].setCustomValidity("");
+            return;
+        }
+
+        const formatarData = function(data) {
+            return new Date(data + "T00:00:00").toLocaleDateString("pt-PT");
+        };
+
+        let resumo = `
+
+            <div class="resumo">
+
+                <div class="resumo-bloco">
+
+                    <h3>Dados da reserva</h3>
+
+                    <p><strong>Entrada:</strong> ${formatarData(dataEntrada)}</p>
+                    <p><strong>Saída:</strong> ${formatarData(dataSaida)}</p>
+                    <p><strong>Animais:</strong> ${quantidade}</p>
+
+                </div>
+
+                <div class="resumo-bloco">
+
+                    <h3>Dados do responsável</h3>
+
+                    <p>Serão preenchidos na próxima fase do processo.</p>
+
+                </div>
+
+            </div>
+
+            <h3 style="color: #637A4F; font-size: 14px;">
+                Os teus patudos
+            </h3>
+
+        `;
+
+        animais.forEach(function(animal, i) {
+
+            const ficheiro = document.querySelector(`[data-imagem="${i}"]`).files[0];
+
+            let imagem = "";
+
+            if (ficheiro) {
+                imagem = URL.createObjectURL(ficheiro);
+            }
+
+            resumo += `
+
+                <div class="resumo-animal">
+
+                    ${imagem ? `<img src="${imagem}" alt="Fotografia do animal">` : ""}
+
+                    <div>
+
+                        <strong>${escapar(animal.nome)}</strong>
+
+                        <p>
+                            ${escapar(animal.tipo)} ·
+                            ${escapar(animal.raca || "Raça não indicada")}
+                        </p>
+
+                        <p>
+                            ${escapar(animal.idade || "Idade não indicada")} anos ·
+                            ${escapar(animal.sexo || "Sexo não indicado")}
+                        </p>
+
+                        <p>
+                            Porte: ${escapar(animal.porte || "Não indicado")}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        });
+
+        resumo += `
+            <div class="resumo-bloco">
+                <h3>Saúde e cuidados</h3>
+                ${animais.map(function(animal, i) {
+                    return `
+                        <p><strong>${escapar(animal.nome)}</strong></p>
+                        <p>Doenças/alergias: ${escapar(animal.doenca || "Nenhuma indicada")}</p>
+                        <p>Medicamentos: ${escapar(animal.medicamento || "Nenhum indicado")}</p>
+                        <p>Cuidados: ${escapar(animal.cuidado_especial || "Nenhum indicado")}</p>
+                        <p>Restrições: ${escapar(animal.restricao || "Nenhuma indicada")}</p>
+                        <p>Informações: ${escapar(animal.info_extra || "Sem informações adicionais")}</p>
+                        ${i < animais.length - 1 ? "<hr>" : ""}
+                    `;
+                }).join("")}
+            </div>
+        `;
+
+        document.getElementById("resumoContainer").innerHTML = resumo;
+        document.getElementById("totalAnimais").textContent = quantidade;
+
+        mudarEtapa(4);
+
+    }
+
+    form.addEventListener("submit", function(event) {
+
+        guardarAnimais();
+
+    });
+
+</script>
+
+</body>
+</html>
