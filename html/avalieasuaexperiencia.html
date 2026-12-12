@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/avaliasuaexperiencia.css">
+    <title>Pets & Co - Avaliação</title>
+</head>
+
+<body>
+
+    <main>
+        <header>
+
+
+
+            <h1 id="letradaavalieasuaexperiencia">
+                Avalie a sua<br>experiência
+            </h1>
+
+
+        </header>
+        <img src="../assets/imgs/animais.png" class="animais">
+        <div id="divavaliacao">
+            <div class="subdivavaliacao"></div>
+            <form>
+                <label for="name">O seu nome</label>
+                <input type="text" name="name" id="name" placeholder="O seu nome" required>
+
+                <label for="nomedoanimal">Nome do seu animal</label>
+                <input type="text" name="nomedoanimal" id="nomedoanimal" placeholder="Nome do seu pet" required>
+
+                <label>Como avalia a sua experiência?</label>
+
+                <div class="estrelas">
+                    <input type="radio" name="avaliacao" id="star5" value="5">
+                    <label for="star5">★</label>
+
+                    <input type="radio" name="avaliacao" id="star4" value="4">
+                    <label for="star4">★</label>
+
+                    <input type="radio" name="avaliacao" id="star3" value="3">
+                    <label for="star3">★</label>
+
+                    <input type="radio" name="avaliacao" id="star2" value="2">
+                    <label for="star2">★</label>
+
+                    <input type="radio" name="avaliacao" id="star1" value="1">
+                    <label for="star1">★</label>
+                </div>
+
+                <label for="comentario">
+                    Conte-nos a sua experiência
+                </label>
+
+                <textarea name="comentario" id="comentario" rows="5"
+                    placeholder="Escreva aqui a sua opinião..."></textarea>
+
+                <button type="submit">
+                    Enviar avaliação
+                </button>
+            </form>
+        </div>
+    </main>
+    <footer>
+        <p>© Pets & Co - Amor em cada Pata</p>
+    </footer>
+</body>
+
+</html>

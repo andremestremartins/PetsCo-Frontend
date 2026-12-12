@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pets&Co - Denunciar ou Reportar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/denuncias.css">
+</head>
+
+<body>
+
+    <main class="pagina">
+    <header class="cabecalho">
+    <div class="logo">
+        <img src="../assets/imgs/logoverde.png">
+    </div>
+    <h1>Denunciar ou Reportar<br>um Problema</h1>
+    <p class="subtitulo">
+        A sua opinião é importante para nós!
+    </p>
+    </header>
+
+    <section class="formulario">
+    <div class="introducao">
+        Se encontrou algum problema, tem uma reclamação
+        ou pretende reportar algo, preencha o formulário
+        abaixo. Vamos analisar a sua mensagem o mais
+        rápido possível!
+        <img src="../assets/imgs/paw-solid-creme-full.svg" alt="">
+    </div>
+
+    <form action="processar_upload.php"
+        method="POST"
+        enctype="multipart/form-data">
+
+    <div class="nome">
+        <label for="nome">Nome (opcional)</label>
+        <input
+            type="text"
+            id="nome"
+            name="nome"
+            placeholder="O seu nome">
+    </div>
+
+    <div class="email">
+        <label for="email">Email (opcional)</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="O seu email">
+    </div>
+
+    <div class="tiporelato">
+        <label for="relato">Tipo de Relato *</label>
+        <select id="relato" name="relato" required>
+            <option value="" selected disabled>
+                Selecione uma opção
+            </option>
+            <option value="reclamacao">Reclamação</option>
+            <option value="problema">Problema</option>
+            <option value="sugestao">Sugestão</option>
+            <option value="denuncia">Denúncia</option>
+            <option value="outro">Outro</option>
+        </select>
+    </div>
+
+    <div class="descricao">
+        <label for="descricao">Descrição do Problema *</label>
+
+        <textarea
+            id="descricao"
+            name="descricao"
+            placeholder="Descreva o que aconteceu com o maior detalhe possível..."
+            required></textarea>
+    </div>
+
+    <div class="upload">
+        <label for="arquivo">Anexar Ficheiro (opcional)</label>
+
+    <label class="upload-area" for="arquivo">
+        <img src="../assets/imgs/cloud-arrow-up-solid-green-full.svg" alt="">
+        <span id="texto-upload">
+            Anexe um ficheiro ou clique para selecionar
+        </span>
+    </label>
+
+    <input
+        type="file"
+        id="arquivo"
+        name="arquivo"
+        hidden>
+    </div>
+
+    <button type="submit" class="botao-enviar">
+        <img src="../assets/imgs/paw-solid-green-full.svg" alt="">
+        Enviar Relato
+    </button>
+    </form>
+    </div>
+
+    </section>
+
+    <footer class="footer">
+        <span>Pets & Co - Amor em cada Pata</span>
+    </footer>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #F5EBDD;
+    color: #5f704d;
+}
+
+.pagina {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 30px 0;
+}
+
+.cabecalho {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.logo img {
+    width: 170px;
+}
+
+.cabecalho h1 {
+    font-size: 50px;
+    font-weight: 800;
+    color: #596b47;
+    margin-top: 5px;
+}
+
+.subtitulo {
+    font-size: 20px;
+    color: #66734f;
+    margin-top: 7px;
+}
+
+.formulario {
+    width: 100%;
+    max-width: 100vh;
+    background-color: #f3e9d9;
+    border: 2px solid #71835a;
+    border-radius: 21px;
+    padding: 8px;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+}
+
+.introducao {
+    background-color: #63794f;
+    color: #f5ecdc;
+    border-radius: 12px 12px 0 0;
+    padding: 17px 22px 8px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.introducao img {
+    width: 80px;
+    height: 80px;
+    margin-left: 5px;
+}
+
+.formulario form {
+    background-color: #63794f;
+    padding: 0 26px 16px;
+    border-radius: 0 0 12px 12px;
+}
+
+.formulario label {
+    display: block;
+    font-size: 10px;
+    color: #f5ecdc;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.formulario input[type="text"],
+.formulario input[type="email"],
+.formulario select {
+    width: 100%;
+    height: 32px;
+    padding: 0 12px;
+    border: none;
+    outline: none;
+    border-radius: 8px;
+    background-color: #f3e9d9;
+    color: #63794f;
+    font-family: 'Nunito', sans-serif;
+    font-size: 18px;
+}
+
+.formulario select {
+    cursor: pointer;
+}
+
+.nome,
+.email,
+.tiporelato,
+.descricao,
+.upload {
+    margin-bottom: 18px;
+}
+
+.descricao textarea {
+    width: 100%;
+    height: 95px;
+    padding: 12px;
+    border: none;
+    outline: none;
+    border-radius: 9px;
+    background-color: #f3e9d9;
+    color: #63794f;
+    font-family: 'Nunito', sans-serif;
+    font-size: 18px;
+}
+
+.upload-area {
+    width: 100%;
+    height: 120px;
+    border: 1px dashed #d9d4c5;
+    border-radius: 9px;
+    background-color: #f3e9d9;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    cursor: pointer;
+    color: #687653 !important;
+    font-size: 18px !important;
+    
+}
+
+.upload-area img {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+#texto-upload {
+    color: #687653;
+    font-size: 18px;
+}
+
+.botao-enviar {
+    width: 160px;
+    height: 30px;
+    display: block;
+    margin: -5px auto 0;
+    border: none;
+    border-radius: 20px;
+    background-color: #f3e9d9;
+    color: #63794f;
+    font-family: 'Nunito', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.botao-enviar img {
+    width: 20px;
+    height: 20px;
+    margin-right: 5px;
+}
+
+.footer {
+    width: 100%;
+    min-height: 62px;
+    margin-top: 90px;
+    background-color: #63794f;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+@media (max-width: 500px) {
+
+    .pagina {
+        padding: 20px 15px 0;
+    }
+
+    .cabecalho h1 {
+        font-size: 22px;
+    }
+
+    .introducao {
+        font-size: 15px;
+    }
+
+    .formulario {
+        max-width: 100%;
+    }
+
+    .formulario form {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .footer {
+        font-size: 12px;
+    }
+}

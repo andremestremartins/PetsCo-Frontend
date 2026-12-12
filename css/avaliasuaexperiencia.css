@@ -1,0 +1,197 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background-color: #F5EBDD;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    width: 80%;
+    max-width: 432px;
+    height: calc(100dvh - 45px);
+    margin: 0 auto;
+    padding-top: 20px;
+    position: relative;
+}
+
+header {
+    padding-bottom: 30px;
+}
+
+#divlogonapartedeavaliacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+#logonapartedeavaliacao {
+    height: 100px;
+    object-fit: contain;
+}
+
+#letradaavalieasuaexperiencia {
+    color: #596140;
+    font-size: 30px;
+    line-height: 1.1;
+    margin: 8px 0 4px;
+}
+
+.descricao {
+    color: #596140;
+    font-size: 11px;
+    margin: 0 0 20px;
+    padding-top: 12px;
+}
+
+.animais {
+    position: absolute;
+    height: 146px;
+    top: 40px;
+    right: -30px;
+    z-index: 1000;
+}
+
+
+
+
+
+#divavaliacao {
+    background-color: #637A4F;
+    border: 1px solid #596140;
+    border-radius: 12px;
+    padding: 35px 24px 30px;
+    margin-top: 16px;
+    box-shadow: 0 4px 2px #00000030;
+    position: relative;
+    z-index: 1;
+}
+
+.subdivavaliacao {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+#divavaliacao form {
+    display: flex;
+    flex-direction: column;
+}
+
+#divavaliacao form>label {
+    color: #F5EBDD;
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+#divavaliacao input[type="text"] {
+    background-color: #F5EBDD;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 11px;
+    margin-bottom: 18px;
+    width: 100%;
+    outline: none;
+    font-size: 12px;
+}
+
+#divavaliacao textarea {
+    background-color: #F5EBDD;
+    border: none;
+    border-radius: 7px;
+    padding: 10px;
+    width: 100%;
+    height: 75px;
+    resize: none;
+    outline: none;
+    margin-top: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+
+
+
+
+
+.estrelas {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.estrelas input {
+    display: none;
+}
+
+.estrelas label {
+    font-size: 32px;
+    color: #F5EBDD;
+    cursor: pointer;
+}
+
+.estrelas input:checked~label,
+.estrelas label:hover,
+.estrelas label:hover~label {
+    color: gold;
+}
+
+
+
+
+
+
+
+#divavaliacao button {
+    background-color: #F5EBDD;
+    color: #596140;
+    border: none;
+    border-radius: 18px;
+    width: 125px;
+    padding: 5px 12px;
+    margin: 18px auto 0;
+    cursor: pointer;
+    position: relative;
+    font-size: 11px;
+}
+
+#divavaliacao button:hover {
+    background-color: #e6d8c4;
+}
+
+
+
+
+
+
+
+footer {
+    background-color: #637A4F;
+    color: white;
+    width: 100%;
+    height: 45px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+footer p {
+    margin: 0;
+    text-align: center;
+}
