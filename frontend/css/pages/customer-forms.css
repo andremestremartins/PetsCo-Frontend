@@ -1,0 +1,272 @@
+html,
+body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body {
+    background: var(--pets-cream);
+    color: var(--pets-text);
+    font-family: var(--font-body);
+}
+
+.pagina {
+    background: var(--pets-cream);
+    color: var(--pets-text);
+}
+
+.pagina .titulo,
+.container > h1,
+#letradaavalieasuaexperiencia {
+    margin: 0 0 18px;
+    color: var(--pets-green-dark);
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.container > h1 {
+    margin-bottom: 24px;
+}
+
+.pagina .formulario,
+.container > .formulario,
+#divavaliacao {
+    border: 1px solid var(--pets-border);
+    border-radius: 20px;
+    background: var(--pets-cream-light);
+    box-shadow: var(--pets-shadow);
+}
+
+.pagina .formulario {
+    padding: clamp(18px, 4vw, 32px);
+}
+
+.pagina .introducao {
+    color: var(--pets-text);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.pagina .pata {
+    filter: brightness(0) saturate(100%) invert(27%) sepia(16%) saturate(1064%) hue-rotate(43deg) brightness(91%) contrast(88%);
+    margin: 12px auto 16px;
+}
+
+.container > .formulario {
+    padding: clamp(18px, 4vw, 32px);
+}
+
+.pagina .formulario label,
+.container .formulario label,
+#divavaliacao form > label {
+    margin-bottom: 7px;
+    color: var(--pets-green-dark);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pagina .formulario input,
+.pagina .formulario select,
+.pagina .formulario textarea,
+.container .formulario input:not([type="file"]),
+.container .formulario select,
+.container .formulario textarea,
+#divavaliacao input[type="text"],
+#divavaliacao textarea {
+    width: 100%;
+    min-height: 44px;
+    margin-bottom: 14px;
+    padding: 11px 14px;
+    border: 1px solid var(--pets-border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--pets-text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.pagina .formulario textarea,
+.container .formulario textarea,
+#divavaliacao textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.pagina .formulario input:focus,
+.pagina .formulario select:focus,
+.pagina .formulario textarea:focus,
+.container .formulario input:focus,
+.container .formulario select:focus,
+.container .formulario textarea:focus,
+#divavaliacao input:focus,
+#divavaliacao textarea:focus {
+    border-color: var(--pets-green);
+    outline: 2px solid rgba(99, 122, 79, 0.18);
+}
+
+.pagina .formulario input::placeholder,
+.pagina .formulario textarea::placeholder,
+.container .formulario input::placeholder,
+.container .formulario textarea::placeholder,
+#divavaliacao input::placeholder,
+#divavaliacao textarea::placeholder {
+    color: #777d6b;
+}
+
+.botoes button,
+#divavaliacao button {
+    min-height: 44px;
+    padding: 11px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--pets-green);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.botoes button:hover,
+#divavaliacao button:hover {
+    transform: translateY(-1px);
+    background: var(--pets-green-dark);
+}
+
+.botoes .btn-voltar {
+    background: #e9e3d8;
+    color: var(--pets-text);
+}
+
+.botoes .btn-voltar:hover {
+    background: #ddd5c8;
+}
+
+.etapa {
+    background: #e5e9dd;
+    color: var(--pets-green-dark);
+    font-family: var(--font-body);
+}
+
+.etapa.active {
+    background: var(--pets-green);
+    color: #fff;
+}
+
+.animal-header {
+    background: #e5e9dd;
+    color: var(--pets-green-dark);
+}
+
+.resumo-total {
+    background: var(--pets-green);
+    color: #fff;
+}
+
+body.avaliacao-form-page {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+body.avaliacao-form-page main {
+    width: min(760px, calc(100% - 32px));
+    max-width: 760px;
+    height: auto;
+    min-height: calc(100dvh - 45px);
+    margin: 0 auto;
+    padding: 32px 0;
+}
+
+body.avaliacao-form-page main header {
+    display: flex;
+    min-height: 120px;
+    align-items: center;
+    padding: 12px 150px 12px 0;
+}
+
+body.avaliacao-form-page #letradaavalieasuaexperiencia {
+    margin: 0;
+    text-align: left;
+}
+
+body.avaliacao-form-page .animais {
+    top: 28px;
+    right: 0;
+    height: 110px;
+}
+
+#divavaliacao {
+    margin-top: 12px;
+    padding: clamp(20px, 4vw, 32px);
+}
+
+#divavaliacao form {
+    gap: 2px;
+}
+
+#divavaliacao form > label {
+    margin-bottom: 7px;
+}
+
+#divavaliacao .estrelas {
+    margin: 0 0 16px;
+}
+
+#divavaliacao .estrelas label {
+    margin: 0;
+    color: var(--pets-green);
+    font-size: 34px;
+}
+
+#divavaliacao .estrelas input:checked ~ label,
+#divavaliacao .estrelas label:hover,
+#divavaliacao .estrelas label:hover ~ label {
+    color: #d3a72c;
+}
+
+#divavaliacao button {
+    width: auto;
+    margin: 12px auto 0;
+}
+
+body.avaliacao-form-page footer {
+    position: static;
+    width: 100%;
+    min-height: 45px;
+    height: auto;
+    padding: 12px 16px;
+    background: var(--pets-green-dark);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 14px;
+}
+
+@media (max-width: 540px) {
+    body.avaliacao-form-page main {
+        width: calc(100% - 28px);
+        padding: 22px 0;
+    }
+
+    body.avaliacao-form-page main header {
+        min-height: 100px;
+        padding-right: 95px;
+    }
+
+    body.avaliacao-form-page .animais {
+        top: 20px;
+        height: 78px;
+    }
+
+    #divavaliacao {
+        padding: 20px 16px;
+    }
+}

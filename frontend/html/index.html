@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages/home.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
@@ -29,18 +30,18 @@
         </div>
 
         <div id="centro">
-            <a href="#">
+            <a href="#home">
                 <h1>O hotel</h1>
             </a>
            
-            <a href="#">
+            <a href="#sobre">
                 <h1>Sobre nós</h1>
             </a>
 
-             <a href="#">
+             <a href="#servicos">
                 <h1>Serviços</h1>
             </a>
-            <a href="#">
+            <a href="#contactos">
                 <h1>Contactos</h1>
             </a>
 
@@ -53,7 +54,7 @@
 
             </div>
             <div class="reserva">
-                <a href="#">
+                <a href="agendamento.html">
                     <h1>Reservar Estadia</h1>
                 </a>
             </div>
@@ -85,7 +86,7 @@
 
 
 
-    <section class="sobre">
+    <section class="sobre" id="sobre">
 
         <div class="imagem-cao">
             <img src="../assets/imgs/cao.png" alt="Cão">
@@ -163,7 +164,7 @@
                         rotina habitual dele.
                         Garanta já a vaga — contacte-nos para agendar uma visita ou reservar a estadia!</p>
                 </div>
-                <div class="servicos-btn"> <a href="#">Agendamento</a>
+                <div class="servicos-btn"> <a href="agendamento.html">Agendamento</a>
                 </div>
             </div>
         </div>
@@ -446,7 +447,7 @@
 
             <p>Hotel de animais com todo o amor, <br /> conforto e segurança.</p>
 
-            <a href="#" class="cta-button">
+            <a href="agendamento.html" class="cta-button">
                 <img src="../assets/imgs/calendar-days-regular-full.svg" alt="" class="cta-button-icon" />
                 <span>Marcar Estadia</span>
                 <img src="../assets/imgs/arrow.svg" alt="" class="cta-button-icon" />
@@ -515,7 +516,7 @@
                 </div>
             </div>
             <div class="opiniao-btn">
-                <a href="#">Ver todas as avaliações</a>
+                <a href="avaliacoes.html">Ver todas as avaliações</a>
                 <img src="../assets/imgs/arrow.svg" alt="Seta">
             </div>
         </section>
@@ -532,7 +533,7 @@
                 <h1>Denunciar ou reportar um problema.</h1>
                 <p>Encontrou algum problema ou tem algo a reportar?<br>
                     Contamos consigo para nos ajudar a melhorar!</p>
-                <button>Reportar agora</button>
+                <a href="denuncias.html" class="btn-reportar">Reportar agora</a>
             </div>
         </div>
     </section>
@@ -554,7 +555,7 @@
         </div>
     </section>
 
-    <footer class="footer">
+    <footer class="footer" id="contactos">
         <div class="footer-all">
 
 
@@ -594,19 +595,17 @@
                     todo o gosto em ajudar!
                 </p>
 
-                <form class="email-form">
+                <div class="email-form">
                     <div class="email-input">
                         <span class="email-icon" aria-hidden="true"><img src="../assets/imgs/email.svg" alt="X"></span>
                         <input type="email" placeholder="O seu email" required>
                     </div>
 
-                    <button type="submit"
-                        onclick="window.location.href='https://mail.google.com/mail/u/0/?fs=1&to=petsco.pethotel@gmail.com&tf=cm'"
-                        target="_blank">
+                    <a href="mailto:petsco.pethotel@gmail.com">
                         Enviar
                         <span><img src="../assets/imgs/arrow.svg" alt="X"></span>
-                    </button>
-                </form>
+                    </a>
+                </div>
             </div>
 
             <!-- COLUNA 3 -->
@@ -616,10 +615,10 @@
                     Fique a par das novidades, cuidados e muito mais!
                 </p>
                 <div class="social-icons">
-                    <a href="#" aria-label="Instagram"><span><img src="../assets/imgs/instagram.svg"
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span><img src="../assets/imgs/instagram.svg"
                                 alt="Instagram"></span></a>
-                    <a href="#" aria-label="TikTok"><span><img src="../assets/imgs/tiktok.svg" alt="TikTok"></span></a>
-                    <a href="#" aria-label="X"><span><img src="../assets/imgs/x.svg" alt="X"></span></a>
+                    <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><span><img src="../assets/imgs/tiktok.svg" alt="TikTok"></span></a>
+                    <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><span><img src="../assets/imgs/X.svg" alt="X"></span></a>
                 </div>
             </div>
 

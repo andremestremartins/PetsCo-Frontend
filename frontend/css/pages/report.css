@@ -6,26 +6,27 @@
 
 html,
 body {
-    height: 100%;
-    overflow: hidden;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 body {
-    font-family: "Nunito", system-ui, sans-serif;
-    background: #7a8d63;
-    color: #f6efe4;
+    font-family: var(--font-body);
+    background: var(--pets-green);
+    color: var(--pets-cream-light);
 }
 
 .pagina {
-    height: 100dvh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    background: #7a8d63;
+    background: var(--pets-green);
 }
 
 
 header {
-    height: 80px;
+    min-height: 80px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -39,9 +40,9 @@ header {
     background-color: transparent;
     transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
     backdrop-filter: blur(5px);
-    background-color: #ffffff80;
-    color: #5C370D;
-    box-shadow: 0 2px 12px rgba(92, 55, 13, 0.12);
+    background-color: rgba(255, 250, 242, 0.9);
+    color: var(--pets-brown);
+    box-shadow: var(--pets-shadow);
 }
 
 header a {
@@ -81,7 +82,7 @@ header #centro {
 }
 
 .reserva {
-    background-color: #5C370D;
+    background-color: var(--pets-brown);
     border-radius: 30px;
     align-items: center;
     justify-content: center;
@@ -114,7 +115,7 @@ header #centro {
 
 
 .conteudo {
-    flex: 1;
+    flex: 0 0 auto;
     min-height: 0;
     width: min(860px, calc(100% - 32px));
     margin: 0 auto;
@@ -133,13 +134,14 @@ header #centro {
 }
 
 .formulario {
-    flex: 1;
-    min-height: 0;
-    background: #62784a;
+    flex: 0 0 auto;
+    min-height: auto;
+    background: var(--pets-green-dark);
     border-radius: 16px;
-    padding: 10px 28px;
+    padding: 22px 28px;
     display: flex;
     flex-direction: column;
+    box-shadow: var(--pets-shadow);
 }
 
 .introducao {
@@ -163,8 +165,7 @@ form {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    flex: 1;
-    min-height: 0;
+    flex: 0 0 auto;
 }
 
 .nome,
@@ -178,8 +179,7 @@ form {
 }
 
 .flexivel {
-    flex: 1;
-    min-height: 0;
+    flex: 0 0 auto;
 }
 
 label {
@@ -215,15 +215,13 @@ select {
 }
 
 textarea {
-    flex: 1;
-    min-height: 0;
-    resize: none;
+    min-height: 120px;
+    resize: vertical;
     padding: 8px 14px;
 }
 
 .upload-area {
-    flex: 1;
-    min-height: 0;
+    min-height: 100px;
     border-radius: 8px;
     background: #f4eadc;
     display: flex;
@@ -249,10 +247,46 @@ input[type="file"] {
 }
 
 .footer {
-    background: #5f7348;
+    background: var(--pets-green-dark);
     color: #fff;
     text-align: center;
     font-weight: 800;
     font-size: 14px;
     padding: 10px 12px;
+}
+
+@media (max-width: 760px) {
+    header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 4%;
+    }
+
+    header img {
+        height: 52px;
+    }
+
+    header #centro {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    header a {
+        font-size: 14px;
+    }
+
+    header #direito {
+        margin-left: auto;
+    }
+
+    .conteudo {
+        width: min(100% - 24px, 860px);
+        padding: 20px 0;
+    }
+
+    .formulario {
+        padding: 18px;
+    }
 }
